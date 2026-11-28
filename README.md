@@ -25,6 +25,10 @@ git clone <this-repo> /root/dsh-github-api
 
 ## 提供的工具
 
+分两层：**REST API 层**（直接调 api.github.com）与 **gh CLI 层**（跑本机 gh 二进制）。
+
+### REST API 层
+
 | 工具 | 说明 |
 |---|---|
 | `github_api` | 通用 REST 调用：任意端点 + 任意方法（GET/POST/PATCH/PUT/DELETE） |
@@ -37,6 +41,43 @@ git clone <this-repo> /root/dsh-github-api
 | `github_search` | 搜索仓库 / issue / 代码 |
 | `github_create_issue` | 创建 issue（写操作） |
 | `github_auth_status` | 检查凭据是否可用 |
+
+### gh CLI 层
+
+CLI 能做的事 REST 往往要拼很多请求，所以单独暴露一层：
+
+| 工具 | 说明 |
+|---|---|
+| `gh_cli` | 通用 gh 子命令执行（白名单） |
+| `gh_help` | 查某子命令用法 |
+| `gh_pr_create` | 创建 Pull Request |
+| `gh_release_create` | 创建 Release（可上传附件） |
+| `gh_workflow_run` | 触发 GitHub Actions workflow |
+| `gh_pr_status` | PR 状态与 CI 检查 |
+
+`gh_cli` 示例：
+
+```js
+gh_cli({ args: ['pr', 'list', '--repo', 'owner/repo', '--json', 'number,title'] })
+gh_cli({ args: ['run', 'list', '--repo', 'owner/repo', '--limit', '5'] })
+gh_cli({ args: ['repo', 'clone', 'owner/repo', '--', '/tmp/repo'] })
+```
+
+## gh CLI 的安全边界
+
+`gh_cli` 不是无限制的 shell。它按数组传参（不经过 shell），并有两道闸：
+
+**一级：白名单** —— 只允许 `pr` / `issue` / `release` / `workflow` / `run` / `repo` / `gist` / `org` / `search` / `label` / `api` 等前缀。
+
+**二级：硬性拒绝** —— 以下即使在白名单内也会被拒：
+
+| 禁止 | 原因 |
+|---|---|
+| `gh auth token` | 会直接打印 token |
+| `gh auth login/logout/switch` | 改变凭据状态 |
+| `gh config` / `extension` / `alias` | 修改 CLI 行为 |
+| `gh secret` / `variable` / `ssh-key` | 触碰敏感数据 |
+| `gh repo delete/archive/rename/transfer` | 不可逆 |
 
 ## 设计要点
 
