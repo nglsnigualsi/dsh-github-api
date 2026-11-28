@@ -1,0 +1,16 @@
+{
+  "name": "dsh-github-api",
+  "description": "GitHub API tools for DSH: repos, issues, PRs, files, releases, gists, search — authenticated with the local gh CLI token",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT"
+}
