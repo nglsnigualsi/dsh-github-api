@@ -7,7 +7,16 @@
 ## 安装
 
 ```bash
-git clone <this-repo> /root/dsh-github-api
+# 已装 DSH 的话，一条命令
+dsh plugin --profile web add github:nglsnigualsi/dsh-github-api
+```
+
+详细说明（含 Windows / macOS / Linux 差异）见 [INSTALL.md](INSTALL.md)。
+
+### 手工安装
+
+```bash
+git clone https://github.com/nglsnigualsi/dsh-github-api.git /root/dsh-github-api
 ```
 
 在 `~/.dsh/builtin-plugins.json` 的 `plugins` 数组里加一行：
@@ -22,6 +31,16 @@ git clone <this-repo> /root/dsh-github-api
 ```
 
 重启 DSH 后生效。
+
+### gh 自动探测
+
+插件自己找 `gh` 可执行文件，无需配置：
+
+1. `DSH_GH_BIN_WRAPPER` 环境变量（想强制指定时才用）
+2. `PATH` 里的 `gh`（Windows 自动试 `.exe`/`.cmd`）
+3. 各平台常见位置（`Program Files\GitHub CLI`、WinGet 目录、Scoop shims、Homebrew、`/usr/bin` 等）
+
+调用 `github_auth_status` 可查看探测结果。
 
 ## 提供的工具
 
