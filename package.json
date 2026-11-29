@@ -6,12 +6,16 @@
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
-    "./lib/*": "./lib/*"
+    "./lib/*": "./lib/*",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
     "lib/index.js",
     "cordis.patch.yml",
-    "README.md"
+    "DETAIL.md",
+    "README.md",
+    "locale/*.json",
+    "scripts/status.mjs"
   ],
   "dsh": {
     "bundle": {
@@ -30,5 +34,11 @@
   "engines": {
     "node": ">=20"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "bin": {
+    "dsh-github-api-status": "./scripts/status.mjs"
+  },
+  "scripts": {
+    "status": "node scripts/status.mjs"
+  }
 }
