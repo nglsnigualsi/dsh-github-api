@@ -117,15 +117,23 @@ gh auth login          # 交互式登录
 gh auth status         # 确认已登录
 ```
 
-**`gh` 二进制路径**：插件默认调用 `/root/dsh-bin/gh`（DSHA 环境的包装脚本）。
-在普通机器上要改，设置环境变量：
+**`gh` 二进制路径：插件会自动找，无需配置。**
 
-```bash
-export DSH_GH_BIN_WRAPPER=$(which gh)
-```
+探测顺序：
 
-否则 `gh_cli` 系列工具会报 `GH_SPAWN_FAILED`；而 REST 类工具（`github_api` 等）
-不受影响，因为它们直接走 api.github.com。
+1. 环境变量 `DSH_GH_BIN_WRAPPER`（想强制指定时才用）
+2. 从 `PATH` 里找 `gh`（Windows 会按 `PATHEXT` 试 `.exe`/`.cmd` 等后缀）
+3. 各平台常见安装位置：
+
+| 平台 | 候选路径 |
+|---|---|
+| Windows | `C:\Program Files\GitHub CLI\gh.exe`、WinGet 包目录、`%LOCALAPPDATA%\Microsoft\WinGet\Links\gh.exe`、Scoop `shims\gh.exe` |
+| macOS | `/opt/homebrew/bin/gh`（Apple Silicon）、`/usr/local/bin/gh` |
+| Linux | `/usr/bin/gh`、`/usr/local/bin/gh`、`~/.local/bin/gh` |
+| DSHA 容器 | `/opt/gh/bin/gh`、`/root/dsh-bin/gh` |
+
+找到的路径会缓存 5 分钟。想确认找没找到，调用 `github_auth_status`，
+它会输出：`gh 可执行文件：<路径>（平台/架构）`。
 
 ---
 
@@ -158,8 +166,11 @@ dsh plugin --profile web remove dsh-github-api
 - 确认已重启 DSH
 - 看启动日志有没有插件加载错误
 
-**`gh_cli` 报 GH_SPAWN_FAILED**
-- 设 `DSH_GH_BIN_WRAPPER` 指向真实 gh 路径
+**`gh_cli` 报 GH_NOT_FOUND**
+- 说明没装 gh，或装在非常规位置
+- 先跑 `gh --version` 确认命令能用
+- 如果 `gh --version` 正常但插件找不到，再设 `DSH_GH_BIN_WRAPPER` 指向完整路径
+- 注意：`github_api` 等 REST 工具不依赖 gh，即使这个报错它们也能用
 
 **`github_api` 报 NO_TOKEN**
 - 跑 `gh auth login`，或设 `GITHUB_TOKEN`
