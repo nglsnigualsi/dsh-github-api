@@ -59,6 +59,7 @@ git clone https://github.com/nglsnigualsi/dsh-github-api.git /root/dsh-github-ap
 | `github_commits` | 提交历史 |
 | `github_search` | 搜索仓库 / issue / 代码 |
 | `github_create_issue` | 创建 issue（写操作） |
+| `github_push_files` | 批量提交多个文件到仓库（Git Data API，支持删除） |
 | `github_auth_status` | 检查凭据是否可用 |
 
 ### gh CLI 层
