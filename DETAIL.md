@@ -130,6 +130,7 @@ echo 'export GITHUB_TOKEN=ghp_你的token' >> ~/.bashrc
 | `github_commits` | 提交历史 |
 | `github_search` | 搜索仓库 / Issue / 代码 |
 | `github_create_issue` | 创建 Issue |
+| `github_push_files` | **批量提交文件**（blob→tree→commit→ref 全自动，含删除） |
 | `github_auth_status` | 查状态（凭据 + gh 路径） |
 
 ### gh CLI 层（需要 gh 可执行文件）
