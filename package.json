@@ -1,7 +1,7 @@
 {
   "name": "dsh-github-api",
   "description": "DSH 插件：GitHub API 工具集（REST + gh CLI），凭据复用本机 gh",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "main": "lib/index.js",
   "exports": {

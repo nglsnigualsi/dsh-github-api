@@ -4,6 +4,8 @@
 
 凭据复用本机 `gh` CLI 的登录态（`~/.config/gh/hosts.yml`），也可用 `GITHUB_TOKEN` / `GH_TOKEN` 环境变量覆盖。token 不会出现在任何工具输出里。
 
+插件详情页的「GitHub 连接」面板会实时显示登录状态；未登录或需要换账号时，直接点「一键登录 GitHub」，页面会展示一次性设备码和授权链接，同时自动检测授权结果，无需再在终端运行 `gh auth login`。
+
 ## 安装
 
 ```bash
@@ -61,6 +63,8 @@ git clone https://github.com/nglsnigualsi/dsh-github-api.git /root/dsh-github-ap
 | `github_create_issue` | 创建 issue（写操作） |
 | `github_push_files` | 批量提交多个文件到仓库（Git Data API，支持删除） |
 | `github_auth_status` | 检查凭据是否可用 |
+
+插件详情页的状态接口 `/api/dsh-github-api/status` 兼容新旧版 gh：新版使用 `gh auth status --json hosts`，旧版（如 2.45）自动回退到 `gh auth status` 文本输出解析，并再调用 `/user` 校验凭据。
 
 ### gh CLI 层
 
